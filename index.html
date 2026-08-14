@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeriesRank</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#F8F6FC;
+    color:#4B4453;
+}
+
+header{
+    background:linear-gradient(90deg,#DCCEF5,#BDE7D0);
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+header h1{
+    font-size:38px;
+    color:#5E548E;
+}
+
+header p{
+    margin-top:8px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    background:#EFE8F8;
+    padding:15px;
+}
+
+nav button{
+    background:#BDE7D0;
+    color:#4B4453;
+    border:none;
+    padding:12px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
+
+nav button:hover{
+    background:#DCCEF5;
+    transform:scale(1.05);
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+}
+
+.card{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+    animation:fade .4s;
+}
+
+.card.active{
+    display:block;
+}
+
+.card h2{
+    color:#6C5B7B;
+    margin-bottom:15px;
+}
+
+.card ol{
+    margin-left:20px;
+}
+
+.card li{
+    margin:12px 0;
+    font-size:18px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#DCCEF5;
+    margin-top:40px;
+    color:#4B4453;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🎬 SeriesRank</h1>
+<p>Descubra as melhores séries por gênero</p>
+</header>
+
+<nav>
+
+<button onclick="mostrar('acao')">Ação</button>
+
+<button onclick="mostrar('comedia')">Comédia</button>
+
+<button onclick="mostrar('drama')">Drama</button>
+
+<button onclick="mostrar('fantasia')">Fantasia</button>
+
+<button onclick="mostrar('terror')">Terror</button>
+
+<button onclick="mostrar('ficcao')">Ficção</button>
+
+</nav>
+
+<div class="container">
+
+<div class="card active" id="acao">
+<h2>🔥 Ranking de Ação</h2>
+
+<ol>
+<li>Breaking Bad</li>
+<li>Peaky Blinders</li>
+<li>Reacher</li>
+<li>24 Horas</li>
+<li>The Punisher</li>
+</ol>
+
+</div>
+
+<div class="card" id="comedia">
+<h2>😂 Ranking de Comédia</h2>
+
+<ol>
+<li>Brooklyn Nine-Nine</li>
+<li>The Office</li>
+<li>Friends</li>
+<li>Modern Family</li>
+<li>How I Met Your Mother</li>
+</ol>
+
+</div>
+
+<div class="card" id="drama">
+<h2>🎭 Ranking de Drama</h2>
+
+<ol>
+<li>Breaking Bad</li>
+<li>The Crown</li>
+<li>Better Call Saul</li>
+<li>This Is Us</li>
+<li>Succession</li>
+</ol>
+
+</div>
+
+<div class="card" id="fantasia">
+<h2>🧙 Ranking de Fantasia</h2>
+
+<ol>
+<li>Game of Thrones</li>
+<li>House of the Dragon</li>
+<li>The Witcher</li>
+<li>Shadow and Bone</li>
+<li>The Rings of Power</li>
+</ol>
+
+</div>
+
+<div class="card" id="terror">
+<h2>👻 Ranking de Terror</h2>
+
+<ol>
+<li>The Haunting of Hill House</li>
+<li>From</li>
+<li>Midnight Mass</li>
+<li>Marianne</li>
+<li>The Walking Dead</li>
+</ol>
+
+</div>
+
+<div class="card" id="ficcao">
+<h2>🚀 Ranking de Ficção Científica</h2>
+
+<ol>
+<li>Stranger Things</li>
+<li>Dark</li>
+<li>The Expanse</li>
+<li>Black Mirror</li>
+<li>Severance</li>
+</ol>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 • SeriesRank • Desenvolvido em HTML, CSS e JavaScript
+</footer>
+
+<script>
+
+function mostrar(id){
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+card.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
